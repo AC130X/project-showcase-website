@@ -3,241 +3,316 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex Rivera — Engineering Portfolio &amp; CV</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #334155;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 5rem;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      line-height: 1.2;
-      margin-bottom: 0.75rem;
-    }
-
-    .bio {
-      color: var(--muted);
-      max-width: 65ch;
-      margin-bottom: 1.25rem;
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.55rem 1rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--surface);
-    }
-
-    .btn.primary {
-      background: var(--accent);
-      color: #082f49;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    section {
-      margin-bottom: 2.75rem;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.15rem;
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .tag {
-      font-size: 0.78rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-    }
-
-    .cv-item {
-      margin-bottom: 1.1rem;
-    }
-
-    .cv-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .cv-role {
-      font-weight: 600;
-    }
-
-    .cv-date {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .cv-item p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 0.25rem;
-    }
-  </style>
+  <title>Portfolio — About, Projects &amp; CV</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="container">
-    <header>
-      <p class="eyebrow">Engineering Student &amp; Builder</p>
-      <h1>Alex Rivera</h1>
-      <p class="bio">
-        Interested in hardware prototyping, embedded systems, and practical software tools.
-        This site collects selected build logs, engineering projects, and my current CV.
-      </p>
-      <div class="links">
-        <a class="btn primary" href="#projects">View Projects</a>
-        <a class="btn" href="#cv">CV &amp; Experience</a>
-        <a class="btn" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="mailto:you@example.com">Email</a>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">Vaibhav Rajesh</div>
+      <nav aria-label="Primary Navigation">
+        <button class="nav-btn active" data-page="about">About</button>
+        <button class="nav-btn" data-page="projects">Projects</button>
+        <button class="nav-btn" data-page="cv">CV</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE 1: ABOUT -->
+    <section id="about" class="page active" aria-label="About">
+      <div class="hero">
+        <img
+          class="avatar"
+          src="images/coverpic.jpeg"
+          alt="Placeholder profile photo"
+        />
+        <div>
+          <h1>Vaibhav Rajesh</h1>
+          <p>Penultimate Year Aeronautical Engineering student at Imperial College London, FPV Drone Pilot, Avionics and Control Engineer.</p>
+        </div>
       </div>
-    </header>
 
-    <section id="projects">
-      <h2>Engineering Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Line-Following Rover</h3>
-          <p>Built a two-wheel robot using an infrared sensor array and PID control loop to follow track curves smoothly.</p>
-          <div class="tags">
-            <span class="tag">C++</span>
-            <span class="tag">Microcontroller</span>
-            <span class="tag">CAD</span>
-          </div>
-        </article>
+      <div class="card">
+        <h2>Background</h2>
+        <p>
+          Add your background here
+        </p>
+      </div>
 
-        <article class="card">
-          <h3>Solar Weather Logger</h3>
-          <p>Logged temperature, humidity, and light levels to an SD card with low-power sleep intervals.</p>
-          <div class="tags">
-            <span class="tag">Electronics</span>
-            <span class="tag">Python</span>
-            <span class="tag">Data Plotting</span>
-          </div>
-        </article>
+      <div class="social-links" aria-label="Social and contact links">
+        <a class="social-link" href="https://youtube.com/@vaibhavrajesh7724" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+          </svg>
+          <span>YouTube</span>
+        </a>
 
-        <article class="card">
-          <h3>Truss Bridge Load Tester</h3>
-          <p>Designed and tested a lightweight balsa truss to compare predicted vs. measured failure loads.</p>
-          <div class="tags">
-            <span class="tag">Mechanics</span>
-            <span class="tag">Testing</span>
-            <span class="tag">Spreadsheets</span>
-          </div>
-        </article>
+        <a class="social-link" href="https://github.com/AC130X" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a class="social-link" href="https://www.linkedin.com/in/vaibhav-r-a4780531a/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.2V8.8h3.5v1.6h.1c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.5 4.4 5.7v6.2zM5.3 7.2a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.5V8.8h3.6v11.6zM22.2 0H1.8A1.8 1.8 0 0 0 0 1.8v20.4A1.8 1.8 0 0 0 1.8 24h20.4A1.8 1.8 0 0 0 24 22.2V1.8A1.8 1.8 0 0 0 22.2 0z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a class="social-link" href="mailto:vaibhav.rajesh24@imperial.ac.uk">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+          <span>Email</span>
+        </a>
       </div>
     </section>
 
-    <section id="cv">
-      <h2>CV &amp; Experience</h2>
+    <!-- PAGE 2: PROJECTS -->
+    <section id="projects" class="page" aria-label="Projects">
+      <h1 class="section-title">Projects</h1>
+      <p class="section-subtitle">Filter by tag or click any project box to enlarge it, scroll through photos, and read more details.</p>
 
-      <div class="cv-item">
-        <div class="cv-top">
-          <span class="cv-role">Robotics Club / Lab Member</span>
-          <span class="cv-date">2025 – Present</span>
-        </div>
-        <p>Assembled test rigs, wired sensors, and documented build notes and test results for team builds.</p>
-      </div>
+      <div class="filter-bar" id="filterBar" aria-label="Filter projects by tag"></div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
 
-      <div class="cv-item">
-        <div class="cv-top">
-          <span class="cv-role">Secondary School / STEM Coursework</span>
-          <span class="cv-date">2023 – Present</span>
-        </div>
-        <p>Focus areas: mathematics, physics, design/engineering projects, and programming fundamentals.</p>
-      </div>
-
-      <div class="cv-item">
-        <div class="cv-top">
-          <span class="cv-role">Core Skills</span>
-          <span class="cv-date">Tools</span>
-        </div>
-        <p>Python, C/C++, basic circuit wiring &amp; multimeter testing, 3D modeling, Git/GitHub.</p>
+    <!-- PAGE 3: CV -->
+    <section id="cv" class="page" aria-label="CV">
+      <h1 class="section-title">CV</h1>
+      <div class="cv-blank-box" id="cvContent">
+        <!-- Leave blank for now; add your CV text, layout, or embedded PDF here later -->
       </div>
     </section>
   </main>
+
+  <!-- ENLARGED PROJECT MODAL -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close project view">&times;</button>
+
+      <div class="carousel">
+        <img id="carouselImage" src="" alt="" />
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="prevSlide" type="button">&larr; Prev</button>
+          <span class="carousel-counter" id="carouselCounter">1 / 1</span>
+          <button class="carousel-btn" id="nextSlide" type="button">Next &rarr;</button>
+        </div>
+      </div>
+
+      <h2 id="modalTitle"></h2>
+      <span class="project-date" id="modalDate"></span>
+      <div class="tags-list" id="modalTags"></div>
+      <p id="modalDescription"></p>
+      <a id="modalYoutubeLink" class="yt-btn" href="#" target="_blank" rel="noopener noreferrer">
+        Watch on YouTube
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // 1. Page Navigation
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const pages = document.querySelectorAll(".page");
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.page;
+
+        navButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        pages.forEach((page) => page.classList.toggle("active", page.id === targetId));
+      });
+    });
+
+    // 2. Projects Data (replace placeholders with your own content & image URLs)
+    const projects = [
+      {
+        title: "Wind Turbine DMT",
+        date: "May 2025 - June 2025",
+        tags: ["Course"],
+        shortDescription: "Group engineering project to design, manufacture and test a horizontal axis wind turbine in a wind tunnel.",
+        fullDescription:
+          "Detailed description of your Student UAV Team project. Highlight your team role, subsystem work, flight test results, tools used, and lessons learned.",
+        images: [
+          "images/windturbine/windturbine1.jpg","images/windturbine/windturbine8.jpg","images/windturbine/windturbine2.jpg","images/windturbine/windturbine3.jpg","images/windturbine/windturbine5.jpg","images/windturbine/windturbine6.jpg","images/windturbine/windturbine7.jpg","images/windturbine/windturbine9.jpg",
+        ],
+        youtubeUrl: "https://youtu.be/LpaJpZpz1hU?si=rj1KAHxj_MX36_Ud"
+      },
+      {
+        title: "Course Project Title",
+        date: "2025",
+        tags: ["Course"],
+        shortDescription: "Short summary of a class or module assignment or lab project.",
+        fullDescription:
+          "Detailed description of your course project. Include the module context, design or analysis approach, key results, and tools used.",
+        images: [
+          "https://via.placeholder.com/800x450/f4f4f5/09090b?text=Course+-+Image+1",
+          "https://via.placeholder.com/800x450/e4e4e7/09090b?text=Course+-+Image+2"
+        ],
+        youtubeUrl: ""
+      },
+      {
+        title: "Research Investigation Title",
+        date: "2025",
+        tags: ["Research"],
+        shortDescription: "Short summary of a research study, experiment, or technical paper.",
+        fullDescription:
+          "Detailed description of your research project. Include the question investigated, methods, key findings, or links to code and data.",
+        images: [
+          "https://via.placeholder.com/800x450/f4f4f5/09090b?text=Research+-+Image+1",
+          "https://via.placeholder.com/800x450/e4e4e7/09090b?text=Research+-+Image+2"
+        ],
+        youtubeUrl: ""
+      },
+      {
+        title: "Personal Hobby Build",
+        date: "2024",
+        tags: ["Hobby"],
+        shortDescription: "Short description for a personal build or weekend experiment.",
+        fullDescription:
+          "Detailed description of your hobby project. Share what inspired it, how you built it, and any fun experiments along the way.",
+        images: [
+          "https://via.placeholder.com/800x450/f4f4f5/09090b?text=Hobby+-+Image+1",
+          "https://via.placeholder.com/800x450/e4e4e7/09090b?text=Hobby+-+Image+2"
+        ],
+        youtubeUrl: "https://youtube.com/watch?v=dQw4w9WgXcQ"
+      }
+    ];
+
+    const filterBar = document.getElementById("filterBar");
+    const projectsGrid = document.getElementById("projectsGrid");
+    const availableTags = ["All", "Research", "Course", "Hobby", "Student UAV Team"];
+    let activeTag = "All";
+
+    function renderFilters() {
+      filterBar.innerHTML = "";
+      availableTags.forEach((tag) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-btn ${activeTag === tag ? "active" : ""}`;
+        btn.textContent = tag;
+        btn.addEventListener("click", () => {
+          activeTag = tag;
+          renderFilters();
+          renderProjects();
+        });
+        filterBar.appendChild(btn);
+      });
+    }
+
+    function renderProjects() {
+      projectsGrid.innerHTML = "";
+
+      projects.forEach((project, index) => {
+        if (activeTag !== "All" && !project.tags.includes(activeTag)) {
+          return;
+        }
+
+        const box = document.createElement("button");
+        box.type = "button";
+        box.className = "project-box";
+
+        const tagsHtml = project.tags
+          .map((t) => `<span class="tag">${t}</span>`)
+          .join("");
+
+        box.innerHTML = `
+          <img src="${project.images[0]}" alt="${project.title} preview" />
+          <div class="project-box-content">
+            <span class="project-date">${project.date || ""}</span>
+            <h3>${project.title}</h3>
+            <div class="tags-list">${tagsHtml}</div>
+            <p>${project.shortDescription}</p>
+          </div>
+        `;
+        box.addEventListener("click", () => openProjectModal(index));
+        projectsGrid.appendChild(box);
+      });
+    }
+
+    // 3. Enlarged Modal & Image Carousel
+    const modal = document.getElementById("projectModal");
+    const closeModalBtn = document.getElementById("closeModal");
+    const carouselImage = document.getElementById("carouselImage");
+    const carouselCounter = document.getElementById("carouselCounter");
+    const prevSlideBtn = document.getElementById("prevSlide");
+    const nextSlideBtn = document.getElementById("nextSlide");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDate = document.getElementById("modalDate");
+    const modalTags = document.getElementById("modalTags");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalYoutubeLink = document.getElementById("modalYoutubeLink");
+
+    let currentProject = null;
+    let currentSlideIndex = 0;
+
+    function renderSlide() {
+      if (!currentProject) return;
+      const total = currentProject.images.length;
+      carouselImage.src = currentProject.images[currentSlideIndex];
+      carouselImage.alt = `${currentProject.title} photo ${currentSlideIndex + 1} of ${total}`;
+      carouselCounter.textContent = `${currentSlideIndex + 1} / ${total}`;
+    }
+
+    function openProjectModal(index) {
+      currentProject = projects[index];
+      currentSlideIndex = 0;
+
+      modalTitle.textContent = currentProject.title;
+      modalDate.textContent = currentProject.date || "";
+      modalTags.innerHTML = currentProject.tags
+        .map((t) => `<span class="tag">${t}</span>`)
+        .join("");
+      modalDescription.textContent = currentProject.fullDescription;
+
+      if (currentProject.youtubeUrl) {
+        modalYoutubeLink.href = currentProject.youtubeUrl;
+        modalYoutubeLink.style.display = "inline-flex";
+      } else {
+        modalYoutubeLink.style.display = "none";
+      }
+
+      renderSlide();
+      modal.classList.add("open");
+    }
+
+    function closeProjectModal() {
+      modal.classList.remove("open");
+      currentProject = null;
+    }
+
+    prevSlideBtn.addEventListener("click", () => {
+      if (!currentProject) return;
+      const total = currentProject.images.length;
+      currentSlideIndex = (currentSlideIndex - 1 + total) % total;
+      renderSlide();
+    });
+
+    nextSlideBtn.addEventListener("click", () => {
+      if (!currentProject) return;
+      const total = currentProject.images.length;
+      currentSlideIndex = (currentSlideIndex + 1) % total;
+      renderSlide();
+    });
+
+    closeModalBtn.addEventListener("click", closeProjectModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeProjectModal();
+      if (e.key === "ArrowLeft") prevSlideBtn.click();
+      if (e.key === "ArrowRight") nextSlideBtn.click();
+    });
+
+    renderFilters();
+    renderProjects();
+  </script>
 </body>
 </html>
