@@ -470,3 +470,67 @@ main {
     height: 240px;
   }
 }
+.cv-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.cv-download-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cv-layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cv-section h2 {
+  margin-top: 0;
+}
+
+.cv-item + .cv-item {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cv-item-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cv-item-header h3 {
+  margin: 0;
+}
+
+.cv-org {
+  margin: 0.2rem 0 0;
+  opacity: 0.8;
+}
+
+.cv-date {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.cv-bullets {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.cv-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
